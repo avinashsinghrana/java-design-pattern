@@ -1,0 +1,32 @@
+@startuml
+interface com.asr.metamapping.service.UserService {
++ List<User> listUser()
++ int createUser(User)
++ void updateUser(Integer,User)
++ void deleteUser(Integer)
++ User getUser(Integer)
++ void close()
+}
+class com.asr.metamapping.utils.DatabaseUtil {
++ {static} void createDataSource()
+}
+class com.asr.metamapping.model.User {
+- Integer id
+- String username
+- String password
++ User(String username, String password)
+}
+class com.asr.metamapping.utils.HibernateUtil {
++ {static} SessionFactory getSessionFactory()
++ {static} void shutdown()
+}
+class com.asr.metamapping.App {
++ {static} void main(String[])
++ {static} List<User> generateSampleUsers()
+}
+
+com.asr.metamapping.service.UserService <.. com.asr.metamapping.App
+com.asr.metamapping.model.User <.. com.asr.metamapping.service.UserService
+com.asr.metamapping.utils.HibernateUtil <.. com.asr.metamapping.service.UserService
+com.asr.metamapping.utils.DatabaseUtil <-- com.asr.metamapping.utils.HibernateUtil
+@enduml
